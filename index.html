@@ -30,7 +30,7 @@
     body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
     ::selection { background: var(--accent); color: #fff; }
-    section { max-width: 1100px; margin: 0 auto; padding: 110px 24px; position: relative; z-index: 2; }
+    section { max-width: 1150px; margin: 0 auto; padding: 110px 24px; position: relative; z-index: 2; }
 
     /* ========== 2. BACKGROUND LAYERS ========== */
     .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -43,7 +43,6 @@
       50%  { transform: translate(120px, 80px) scale(1.15); }
       100% { transform: translate(-80px, 140px) scale(0.95); }
     }
-    /* Data network canvas */
     #network { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.55; }
     .grain {
       position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.06;
@@ -67,7 +66,7 @@
 
     /* ========== 4. NAV ========== */
     nav { position: fixed; top: 0; width: 100%; z-index: 50; background: rgba(7, 6, 11, 0.6); backdrop-filter: blur(14px); border-bottom: 1px solid var(--glass-border); }
-    .nav-inner { max-width: 1100px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .nav-inner { max-width: 1150px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-family: 'Fira Code', monospace; font-weight: 500; font-size: 1.05rem; }
     .logo span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .nav-links { display: flex; gap: 28px; }
@@ -79,48 +78,84 @@
 
     /* ========== 5. HERO ========== */
     .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 130px; }
+    .hero-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; }
     .badge { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 7px 16px; border-radius: 999px; font-size: 0.85rem; color: var(--muted); background: var(--glass); border: 1px solid var(--glass-border); margin-bottom: 26px; backdrop-filter: blur(10px); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: pulse 2s infinite; }
     @keyframes pulse { 50% { opacity: 0.4; } }
-    .hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 900; line-height: 1.02; letter-spacing: -2px; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 900; line-height: 1.04; letter-spacing: -2px; }
     .gradient-text { background: var(--gradient); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
     @keyframes shine { to { background-position: 200% center; } }
-    .typing { font-family: 'Fira Code', monospace; font-size: clamp(1.1rem, 2.6vw, 1.6rem); color: var(--muted); margin: 22px 0; min-height: 2.2em; }
+    .typing { font-family: 'Fira Code', monospace; font-size: clamp(1.1rem, 2.4vw, 1.5rem); color: var(--muted); margin: 22px 0; min-height: 2.2em; }
     .typing .cursor { color: var(--accent); animation: blink 1s step-end infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-    .hero p { max-width: 600px; color: var(--muted); font-size: 1.08rem; }
-    .buttons { margin-top: 38px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero p { max-width: 560px; color: var(--muted); font-size: 1.06rem; }
+    .buttons { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
     .btn { padding: 14px 30px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; background: var(--glass); border: 1px solid var(--glass-border); transition: all 0.3s; backdrop-filter: blur(10px); }
     .btn.primary { background: var(--gradient); border: none; color: #fff; background-size: 200% auto; }
     .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(167, 139, 250, 0.35); }
     .btn.primary:hover { background-position: right center; }
 
-    /* Spinning gradient orb */
-    .orb {
-      position: absolute; right: 0; top: 26%; width: 340px; height: 340px; z-index: -1; border-radius: 50%;
-      background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
-      -webkit-mask: radial-gradient(circle, transparent 56%, #000 57%, #000 60%, transparent 61%, transparent 70%, #000 71%, #000 72%, transparent 73%);
-              mask: radial-gradient(circle, transparent 56%, #000 57%, #000 60%, transparent 61%, transparent 70%, #000 71%, #000 72%, transparent 73%);
-      animation: spin 14s linear infinite; filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.6)); opacity: 0.85;
+    /* ---- Hero data dashboard graphic ---- */
+    .hero-visual { position: relative; animation: hover 6s ease-in-out infinite; }
+    @keyframes hover { 50% { transform: translateY(-14px); } }
+    .dash {
+      position: relative; border-radius: 22px; padding: 22px; background: rgba(22, 19, 31, 0.55);
+      border: 1px solid var(--glass-border); backdrop-filter: blur(16px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(167, 139, 250, 0.15);
+      transform: perspective(1000px) rotateY(-8deg) rotateX(4deg);
     }
-    .orb-core {
-      position: absolute; right: 85px; top: calc(26% + 85px); width: 170px; height: 170px; z-index: -1; border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, rgba(236, 72, 153, 0.7), rgba(167, 139, 250, 0.35) 45%, transparent 70%);
-      filter: blur(8px); animation: breathe 5s ease-in-out infinite;
+    .dash::before {
+      content: ''; position: absolute; inset: -1px; border-radius: 22px; padding: 1px; background: var(--gradient); opacity: 0.6;
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes breathe { 50% { transform: scale(1.15); opacity: 0.7; } }
+    .dash-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+    .file { font-family: 'Fira Code', monospace; font-size: 0.78rem; color: var(--muted); }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .metric-box { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); }
+    .metric-box small { display: block; font-size: 0.68rem; color: var(--muted); font-family: 'Fira Code', monospace; }
+    .metric-box b { font-size: 1.25rem; font-weight: 800; }
+    .chart-label { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
+    .bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; margin-bottom: 18px; }
+    .bar {
+      flex: 1; border-radius: 6px 6px 2px 2px; height: var(--h);
+      background: linear-gradient(to top, var(--accent), var(--accent2));
+      box-shadow: 0 0 14px rgba(167, 139, 250, 0.4);
+      animation: grow 2.6s ease-in-out infinite alternate;
+    }
+    .bar:nth-child(2) { animation-delay: 0.2s; } .bar:nth-child(3) { animation-delay: 0.4s; } .bar:nth-child(4) { animation-delay: 0.6s; }
+    .bar:nth-child(5) { animation-delay: 0.8s; } .bar:nth-child(6) { animation-delay: 1s; } .bar:nth-child(7) { animation-delay: 1.2s; }
+    @keyframes grow { from { height: 18%; } to { height: var(--h); } }
+    .line-chart { width: 100%; height: 80px; display: block; margin-bottom: 14px; }
+    .line-chart .line { fill: none; stroke: url(#lineGrad); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 4s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.7)); }
+    .line-chart .area { fill: url(#areaGrad); opacity: 0.5; }
+    .line-chart circle { fill: var(--accent3); animation: pulse 2s infinite; }
+    @keyframes draw { 0% { stroke-dashoffset: 420; } 50%, 100% { stroke-dashoffset: 0; } }
+    .code-line { font-family: 'Fira Code', monospace; font-size: 0.8rem; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.35); color: var(--muted); }
+    .code-line .k { color: var(--accent2); } .code-line .f { color: var(--accent3); } .code-line .o { color: #4ade80; }
+    .code-line .c { color: var(--accent); animation: blink 1s step-end infinite; }
 
-    /* Retro perspective grid floor */
+    /* Floating chips */
+    .chip {
+      position: absolute; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: rgba(22, 19, 31, 0.85); border: 1px solid var(--glass-border); backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); animation: bob 5s ease-in-out infinite; white-space: nowrap;
+    }
+    .chip.c1 { top: -18px; left: -24px; }
+    .chip.c2 { top: 30%; right: -34px; animation-delay: -1.2s; }
+    .chip.c3 { bottom: 18%; left: -40px; animation-delay: -2.4s; }
+    .chip.c4 { bottom: -18px; right: 20px; animation-delay: -3.6s; }
+    @keyframes bob { 50% { transform: translateY(-10px); } }
+
+    /* Retro grid floor */
     .grid-floor {
       position: absolute; bottom: 0; left: 50%; width: 100vw; height: 320px; z-index: -1; pointer-events: none;
       transform: translateX(-50%) perspective(500px) rotateX(62deg); transform-origin: bottom;
-      background-image:
-        linear-gradient(rgba(167, 139, 250, 0.28) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(167, 139, 250, 0.28) 1px, transparent 1px);
+      background-image: linear-gradient(rgba(167, 139, 250, 0.28) 1px, transparent 1px), linear-gradient(90deg, rgba(167, 139, 250, 0.28) 1px, transparent 1px);
       background-size: 56px 56px;
-      -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
-              mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+      -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%); mask-image: linear-gradient(to top, #000 10%, transparent 90%);
       animation: gridMove 2.5s linear infinite;
     }
     @keyframes gridMove { to { background-position: 0 56px; } }
@@ -135,8 +170,7 @@
     .marquee {
       position: relative; z-index: 2; overflow: hidden; padding: 26px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
       background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(6px);
-      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
     }
     .track { display: flex; gap: 50px; width: max-content; animation: scroll 35s linear infinite; }
     .track span { font-family: 'Fira Code', monospace; font-size: 1.1rem; color: var(--muted); white-space: nowrap; }
@@ -146,10 +180,7 @@
     /* ========== 8. TITLES ========== */
     .eyebrow { font-family: 'Fira Code', monospace; color: var(--accent); font-size: 0.9rem; margin-bottom: 10px; }
     .section-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 50px; position: relative; display: inline-block; }
-    .section-title::after {
-      content: ''; position: absolute; left: 0; bottom: -10px; width: 70px; height: 4px; border-radius: 4px;
-      background: var(--gradient); box-shadow: 0 0 18px var(--accent);
-    }
+    .section-title::after { content: ''; position: absolute; left: 0; bottom: -10px; width: 70px; height: 4px; border-radius: 4px; background: var(--gradient); box-shadow: 0 0 18px var(--accent); }
     .contact .section-title::after { left: 50%; transform: translateX(-50%); }
 
     /* ========== 9. GLASS CARDS ========== */
@@ -219,7 +250,10 @@
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ========== 13. RESPONSIVE ========== */
-    @media (max-width: 1000px) { .orb, .orb-core { display: none; } }
+    @media (max-width: 1000px) {
+      .hero-top { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+    }
     @media (max-width: 760px) {
       .menu-btn { display: block; }
       .nav-links { position: fixed; top: 62px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(7, 6, 11, 0.95); backdrop-filter: blur(14px); max-height: 0; overflow: hidden; transition: max-height 0.4s; }
@@ -233,12 +267,12 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal { opacity: 1; transform: none; }
+      .line-chart .line { stroke-dashoffset: 0; }
     }
   </style>
 </head>
 
 <body>
-  <!-- Background layers -->
   <div class="aurora"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
   <canvas id="network"></canvas>
   <div class="grain"></div>
@@ -264,18 +298,67 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="orb"></div>
-    <div class="orb-core"></div>
     <div class="grid-floor"></div>
 
-    <div class="badge"><span class="dot"></span> Final-year BSc Data Science · CIM Qualified</div>
-    <h1>Hi, I'm <span class="gradient-text">Rishika</span>.<br/>I turn data into decisions.</h1>
-    <div class="typing"><span id="typed"></span><span class="cursor">|</span></div>
-    <p>From SQL and dashboards to machine learning models and AI-powered apps, I build data tools that go beyond notebooks and into the real world.</p>
-    <div class="buttons">
-      <a href="#projects" class="btn primary">View My Work →</a>
-      <a href="#contact" class="btn">Let's Talk</a>
+    <div class="hero-top">
+      <!-- Left: intro -->
+      <div>
+        <div class="badge"><span class="dot"></span> Final-year BSc Data Science · CIM Qualified</div>
+        <h1>Hi, I'm <span class="gradient-text">Rishika</span>.<br/>I turn data into decisions.</h1>
+        <div class="typing"><span id="typed"></span><span class="cursor">|</span></div>
+        <p>From SQL and dashboards to machine learning models and AI-powered apps, I build data tools that go beyond notebooks and into the real world.</p>
+        <div class="buttons">
+          <a href="#projects" class="btn primary">View My Work →</a>
+          <a href="#contact" class="btn">Let's Talk</a>
+        </div>
+      </div>
+
+      <!-- Right: data dashboard graphic -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="dash">
+          <div class="dash-head">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="file">model_insights.ipynb</span>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-box"><small>ROC-AUC</small><b class="gradient-text">0.94</b></div>
+            <div class="metric-box"><small>Accuracy</small><b>86.9%</b></div>
+            <div class="metric-box"><small>Models</small><b>5</b></div>
+          </div>
+
+          <div class="chart-label">// feature importance</div>
+          <div class="bars">
+            <div class="bar" style="--h: 85%"></div>
+            <div class="bar" style="--h: 62%"></div>
+            <div class="bar" style="--h: 95%"></div>
+            <div class="bar" style="--h: 48%"></div>
+            <div class="bar" style="--h: 74%"></div>
+            <div class="bar" style="--h: 56%"></div>
+            <div class="bar" style="--h: 88%"></div>
+          </div>
+
+          <div class="chart-label">// model performance</div>
+          <svg class="line-chart" viewBox="0 0 300 80" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="lineGrad" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="0.5" stop-color="#ec4899"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+              <linearGradient id="areaGrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.6"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path class="area" d="M0,65 C30,58 50,70 80,52 S130,30 160,38 S220,16 250,22 S290,8 300,10 L300,80 L0,80 Z"/>
+            <path class="line" d="M0,65 C30,58 50,70 80,52 S130,30 160,38 S220,16 250,22 S290,8 300,10"/>
+            <circle cx="300" cy="10" r="4"/>
+          </svg>
+
+          <div class="code-line"><span class="k">&gt;&gt;&gt;</span> model.<span class="f">predict</span>(X_test) <span class="o">✓ 0.94</span><span class="c">▍</span></div>
+        </div>
+
+        <span class="chip c1">🐍 Python</span>
+        <span class="chip c2">📊 SQL</span>
+        <span class="chip c3">🧠 Machine Learning</span>
+        <span class="chip c4">🤖 GenAI</span>
+      </div>
     </div>
+
     <div class="stats">
       <div class="stat"><div class="num gradient-text" data-target="6">0</div><div class="label">Data &amp; AI projects</div></div>
       <div class="stat"><div class="num gradient-text" data-target="13">0</div><div class="label">Tech certifications</div></div>
@@ -313,25 +396,30 @@
     </div>
   </section>
 
-  <!-- JOURNEY (chronological) -->
+  <!-- JOURNEY (newest first) -->
   <section id="journey">
     <p class="eyebrow reveal">// 02 · journey</p>
     <h2 class="section-title reveal">How I got here</h2>
     <div class="timeline">
-      <div class="event reveal"><div class="card tilt">
-        <div class="when">2024 – NOW</div>
-        <h3>Chartered Institute of Marketing <span class="pill">in progress</span></h3>
-        <p>CIM qualified. Levels 4 and 6 completed, now studying the Level 7 Postgraduate Diploma. The business lens I bring to data.</p>
+      <div class="event now reveal"><div class="card tilt">
+        <div class="when">NOW</div>
+        <h3>BSc (Hons) Data Science Top-up <span class="pill">final year</span></h3>
+        <p>London Metropolitan University (via ESOFT Metro Campus). Big Data, Machine Learning, AI and my Final Year Project, MusicIntent.</p>
       </div></div>
       <div class="event reveal"><div class="card tilt">
         <div class="when">2024 – 2025</div>
         <h3>HND in Computing (Software Engineering)</h3>
         <p>Pearson BTEC Level 5, ESOFT Metro Campus. Programming, databases, data structures and systems design.</p>
       </div></div>
-      <div class="event now reveal"><div class="card tilt">
-        <div class="when">NOW</div>
-        <h3>BSc (Hons) Data Science Top-up <span class="pill">final year</span></h3>
-        <p>London Metropolitan University (via ESOFT Metro Campus). Big Data, Machine Learning, AI and my Final Year Project, MusicIntent.</p>
+      <div class="event reveal"><div class="card tilt">
+        <div class="when">2024 – NOW</div>
+        <h3>Chartered Institute of Marketing <span class="pill">in progress</span></h3>
+        <p>CIM qualified. Levels 4 and 6 completed, now studying the Level 7 Postgraduate Diploma. The business lens I bring to data.</p>
+      </div></div>
+      <div class="event reveal"><div class="card tilt">
+        <div class="when">2010 – 2024</div>
+        <h3>G.C.E. Advanced Level: ICT, Accounting &amp; Economics</h3>
+        <p>St. Lawrence's Convent, Colombo 06. Head of the School Art Society, Prefect Board member and Toastmasters Club member.</p>
       </div></div>
     </div>
   </section>
@@ -431,16 +519,13 @@
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 1. Data network background (canvas)
+    // 1. Data network background
     const canvas = document.getElementById('network'), ctx = canvas.getContext('2d');
     let points = [], mouse = { x: -9999, y: -9999 };
     function resize() {
       canvas.width = innerWidth; canvas.height = innerHeight;
       const count = innerWidth < 760 ? 35 : 75;
-      points = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
-      }));
+      points = Array.from({ length: count }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4 }));
     }
     function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -500,12 +585,9 @@
     });
     document.querySelectorAll('[data-target]').forEach(el => counterIO.observe(el));
 
-    // 5. Spotlight, mouse for network, progress bar, back-to-top
+    // 5. Spotlight, network mouse, progress bar, back-to-top
     const spot = document.getElementById('spotlight'), bar = document.getElementById('progress'), toTop = document.getElementById('toTop');
-    addEventListener('mousemove', e => {
-      spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px';
-      mouse.x = e.clientX; mouse.y = e.clientY;
-    });
+    addEventListener('mousemove', e => { spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px'; mouse.x = e.clientX; mouse.y = e.clientY; });
     addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       bar.style.width = (scrollY / max) * 100 + '%';
@@ -529,7 +611,7 @@
     menuBtn.addEventListener('click', () => links.classList.toggle('open'));
     links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-    // 8. LIVE GitHub repos (auto-updates)
+    // 8. LIVE GitHub repos
     const USER = 'rishikaevenjalin-bit';
     const HIDE = [USER, 'portfolio'];
     const langColors = { Python: '#3572A5', 'Jupyter Notebook': '#DA5B0B', HTML: '#e34c26', JavaScript: '#f1e05a', 'C#': '#178600', CSS: '#563d7c' };
