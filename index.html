@@ -5,15 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rishika Evenjalin Silva | Data Analyst</title>
   <meta name="description" content="Rishika Evenjalin Silva – Data Analyst working with Python, SQL, Tableau, Machine Learning and Generative AI." />
-
-  <!-- Link previews (LinkedIn, WhatsApp, etc.) -->
   <meta property="og:title" content="Rishika Evenjalin Silva | Data Analyst" />
   <meta property="og:description" content="Turning messy data into clear decisions with Python, SQL, Tableau, Machine Learning and Generative AI." />
   <meta property="og:type" content="website" />
-
-  <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
 
@@ -37,35 +32,35 @@
     ::selection { background: var(--accent); color: #fff; }
     section { max-width: 1100px; margin: 0 auto; padding: 110px 24px; position: relative; z-index: 2; }
 
-    /* ========== 2. AURORA + GRAIN ========== */
+    /* ========== 2. BACKGROUND LAYERS ========== */
     .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.35; animation: float 22s ease-in-out infinite alternate; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.32; animation: float 22s ease-in-out infinite alternate; }
     .blob.one   { width: 520px; height: 520px; background: var(--accent);  top: -120px; left: -120px; }
     .blob.two   { width: 460px; height: 460px; background: var(--accent2); top: 40%; right: -140px; animation-delay: -6s; }
-    .blob.three { width: 400px; height: 400px; background: var(--accent3); bottom: -160px; left: 30%; animation-delay: -12s; opacity: 0.22; }
+    .blob.three { width: 400px; height: 400px; background: var(--accent3); bottom: -160px; left: 30%; animation-delay: -12s; opacity: 0.2; }
     @keyframes float {
       0%   { transform: translate(0, 0) scale(1); }
       50%  { transform: translate(120px, 80px) scale(1.15); }
       100% { transform: translate(-80px, 140px) scale(0.95); }
     }
+    /* Data network canvas */
+    #network { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.55; }
     .grain {
       position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.06;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ========== 3. SPOTLIGHT, PROGRESS BAR, BACK-TO-TOP ========== */
+    /* ========== 3. SPOTLIGHT, PROGRESS, BACK-TO-TOP ========== */
     #spotlight {
       position: fixed; width: 500px; height: 500px; border-radius: 50%; z-index: 1; pointer-events: none;
       background: radial-gradient(circle, rgba(167, 139, 250, 0.15), transparent 60%);
-      transform: translate(-50%, -50%); left: -500px; top: -500px;
-      transition: left 0.15s ease-out, top 0.15s ease-out;
+      transform: translate(-50%, -50%); left: -500px; top: -500px; transition: left 0.15s ease-out, top 0.15s ease-out;
     }
-    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: var(--gradient); }
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: var(--gradient); box-shadow: 0 0 12px var(--accent); }
     #toTop {
       position: fixed; bottom: 26px; right: 26px; z-index: 60; width: 48px; height: 48px; border-radius: 50%;
       border: 1px solid var(--glass-border); background: rgba(22, 19, 31, 0.8); backdrop-filter: blur(10px);
-      color: var(--text); font-size: 1.2rem; cursor: pointer;
-      opacity: 0; transform: translateY(20px); pointer-events: none; transition: all 0.3s;
+      color: var(--text); font-size: 1.2rem; cursor: pointer; opacity: 0; transform: translateY(20px); pointer-events: none; transition: all 0.3s;
     }
     #toTop.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
     #toTop:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(167, 139, 250, 0.4); }
@@ -84,7 +79,7 @@
 
     /* ========== 5. HERO ========== */
     .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 130px; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 7px 16px; border-radius: 999px; font-size: 0.85rem; color: var(--muted); background: var(--glass); border: 1px solid var(--glass-border); margin-bottom: 26px; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 7px 16px; border-radius: 999px; font-size: 0.85rem; color: var(--muted); background: var(--glass); border: 1px solid var(--glass-border); margin-bottom: 26px; backdrop-filter: blur(10px); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: pulse 2s infinite; }
     @keyframes pulse { 50% { opacity: 0.4; } }
     .hero h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); font-weight: 900; line-height: 1.02; letter-spacing: -2px; }
@@ -95,20 +90,51 @@
     @keyframes blink { 50% { opacity: 0; } }
     .hero p { max-width: 600px; color: var(--muted); font-size: 1.08rem; }
     .buttons { margin-top: 38px; display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn { padding: 14px 30px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; background: var(--glass); border: 1px solid var(--glass-border); transition: all 0.3s; }
+    .btn { padding: 14px 30px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; background: var(--glass); border: 1px solid var(--glass-border); transition: all 0.3s; backdrop-filter: blur(10px); }
     .btn.primary { background: var(--gradient); border: none; color: #fff; background-size: 200% auto; }
     .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(167, 139, 250, 0.35); }
     .btn.primary:hover { background-position: right center; }
 
+    /* Spinning gradient orb */
+    .orb {
+      position: absolute; right: 0; top: 26%; width: 340px; height: 340px; z-index: -1; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+      -webkit-mask: radial-gradient(circle, transparent 56%, #000 57%, #000 60%, transparent 61%, transparent 70%, #000 71%, #000 72%, transparent 73%);
+              mask: radial-gradient(circle, transparent 56%, #000 57%, #000 60%, transparent 61%, transparent 70%, #000 71%, #000 72%, transparent 73%);
+      animation: spin 14s linear infinite; filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.6)); opacity: 0.85;
+    }
+    .orb-core {
+      position: absolute; right: 85px; top: calc(26% + 85px); width: 170px; height: 170px; z-index: -1; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(236, 72, 153, 0.7), rgba(167, 139, 250, 0.35) 45%, transparent 70%);
+      filter: blur(8px); animation: breathe 5s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes breathe { 50% { transform: scale(1.15); opacity: 0.7; } }
+
+    /* Retro perspective grid floor */
+    .grid-floor {
+      position: absolute; bottom: 0; left: 50%; width: 100vw; height: 320px; z-index: -1; pointer-events: none;
+      transform: translateX(-50%) perspective(500px) rotateX(62deg); transform-origin: bottom;
+      background-image:
+        linear-gradient(rgba(167, 139, 250, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 139, 250, 0.28) 1px, transparent 1px);
+      background-size: 56px 56px;
+      -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+              mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+      animation: gridMove 2.5s linear infinite;
+    }
+    @keyframes gridMove { to { background-position: 0 56px; } }
+
     /* ========== 6. STATS ========== */
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 70px; }
-    .stat .num { font-size: 2.6rem; font-weight: 900; }
-    .stat .label { color: var(--muted); font-size: 0.9rem; }
+    .stat { padding: 18px 22px; border-radius: 16px; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); }
+    .stat .num { font-size: 2.4rem; font-weight: 900; }
+    .stat .label { color: var(--muted); font-size: 0.88rem; }
 
     /* ========== 7. MARQUEE ========== */
     .marquee {
-      position: relative; z-index: 2; overflow: hidden; padding: 26px 0;
-      border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.02);
+      position: relative; z-index: 2; overflow: hidden; padding: 26px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.02); backdrop-filter: blur(6px);
       mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
     }
@@ -119,7 +145,12 @@
 
     /* ========== 8. TITLES ========== */
     .eyebrow { font-family: 'Fira Code', monospace; color: var(--accent); font-size: 0.9rem; margin-bottom: 10px; }
-    .section-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 50px; }
+    .section-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; letter-spacing: -1px; margin-bottom: 50px; position: relative; display: inline-block; }
+    .section-title::after {
+      content: ''; position: absolute; left: 0; bottom: -10px; width: 70px; height: 4px; border-radius: 4px;
+      background: var(--gradient); box-shadow: 0 0 18px var(--accent);
+    }
+    .contact .section-title::after { left: 50%; transform: translateX(-50%); }
 
     /* ========== 9. GLASS CARDS ========== */
     .card { position: relative; border-radius: 20px; padding: 30px; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(12px); transition: transform 0.2s ease-out, box-shadow 0.3s; transform-style: preserve-3d; }
@@ -128,7 +159,7 @@
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
     }
     .card:hover::before { opacity: 1; }
-    .card:hover { box-shadow: 0 20px 50px rgba(167, 139, 250, 0.15); }
+    .card:hover { box-shadow: 0 20px 50px rgba(167, 139, 250, 0.18); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
     .card h3 { font-size: 1.15rem; margin-bottom: 14px; }
     .icon { font-size: 2rem; margin-bottom: 14px; display: inline-block; }
@@ -149,9 +180,11 @@
     .timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--gradient); box-shadow: 0 0 14px rgba(167, 139, 250, 0.6); }
     .event { position: relative; margin-bottom: 26px; }
     .event::before { content: ''; position: absolute; left: -47px; top: 34px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .event.now::before { background: var(--accent); animation: pulse 2s infinite; }
     .event .when { font-family: 'Fira Code', monospace; font-size: 0.82rem; color: var(--accent); }
     .event h3 { margin: 4px 0 6px; }
     .event p { color: var(--muted); font-size: 0.95rem; }
+    .pill { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-family: 'Fira Code', monospace; color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.08); vertical-align: middle; }
 
     /* Projects */
     .project { display: flex; flex-direction: column; }
@@ -161,7 +194,7 @@
     .project:hover .link span { transform: translateX(6px); }
     .metric { font-weight: 800; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-    /* ========== 11. LIVE GITHUB REPOS ========== */
+    /* ========== 11. LIVE GITHUB ========== */
     .repo { display: flex; flex-direction: column; padding: 24px; }
     .repo h3 { font-family: 'Fira Code', monospace; font-size: 1rem; margin-bottom: 8px; word-break: break-word; }
     .repo p { color: var(--muted); font-size: 0.9rem; flex-grow: 1; margin-bottom: 16px; }
@@ -171,12 +204,11 @@
     @keyframes loading { to { background-position: -200% 0; } }
     .repos-footer { text-align: center; margin-top: 36px; }
 
-    /* Certifications */
     .cert p { color: var(--muted); font-size: 0.93rem; }
 
     /* Contact */
     .contact { text-align: center; }
-    .contact .section-title { margin-bottom: 18px; }
+    .contact .section-title { margin-bottom: 28px; }
     .contact p { color: var(--muted); max-width: 520px; margin: 0 auto; font-size: 1.05rem; }
     .contact .buttons { justify-content: center; }
     .big-email { display: inline-block; margin-top: 30px; font-size: clamp(1.2rem, 4vw, 2rem); font-weight: 800; }
@@ -186,7 +218,8 @@
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ========== 13. MOBILE ========== */
+    /* ========== 13. RESPONSIVE ========== */
+    @media (max-width: 1000px) { .orb, .orb-core { display: none; } }
     @media (max-width: 760px) {
       .menu-btn { display: block; }
       .nav-links { position: fixed; top: 62px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(7, 6, 11, 0.95); backdrop-filter: blur(14px); max-height: 0; overflow: hidden; transition: max-height 0.4s; }
@@ -205,7 +238,9 @@
 </head>
 
 <body>
+  <!-- Background layers -->
   <div class="aurora"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
+  <canvas id="network"></canvas>
   <div class="grain"></div>
   <div id="spotlight"></div>
   <div id="progress"></div>
@@ -229,13 +264,16 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="badge"><span class="dot"></span> Final-year BSc Data Science · ACIM</div>
+    <div class="orb"></div>
+    <div class="orb-core"></div>
+    <div class="grid-floor"></div>
+
+    <div class="badge"><span class="dot"></span> Final-year BSc Data Science · CIM Qualified</div>
     <h1>Hi, I'm <span class="gradient-text">Rishika</span>.<br/>I turn data into decisions.</h1>
     <div class="typing"><span id="typed"></span><span class="cursor">|</span></div>
     <p>From SQL and dashboards to machine learning models and AI-powered apps, I build data tools that go beyond notebooks and into the real world.</p>
     <div class="buttons">
       <a href="#projects" class="btn primary">View My Work →</a>
-      <a href="cv.pdf" class="btn" download>Download CV ↓</a>
       <a href="#contact" class="btn">Let's Talk</a>
     </div>
     <div class="stats">
@@ -261,40 +299,39 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <p>I'm a final-year <strong>BSc (Hons) Data Science</strong> student at London Metropolitan University, with a background in <strong>Software Engineering</strong>. I work across the full data journey: cleaning and analysing data, visualising insights, and building machine learning and generative AI tools people can actually use.</p>
-        <p>I'm also <strong>ACIM-qualified</strong>, so I think about data the way a business does: <em>what does it mean, and what should we do next?</em></p>
+        <p>I'm also <strong>CIM qualified</strong> through the Chartered Institute of Marketing, so I think about data the way a business does: <em>what does it mean, and what should we do next?</em></p>
         <p>I learn by building, experimenting, breaking things, figuring out why they broke, and making them better. <strong>Curious mind. Builder mentality.</strong></p>
       </div>
       <div class="card tilt reveal">
         <ul class="facts">
           <li>🎓 <b>BSc (Hons) Data Science</b><br/>London Metropolitan University</li>
           <li>💻 <b>HND Software Engineering</b><br/>Pearson BTEC Level 5</li>
-          <li>💼 <b>ACIM</b>, Chartered Institute of Marketing</li>
+          <li>💼 <b>CIM Qualified</b><br/>Chartered Institute of Marketing</li>
           <li>📍 <b>Sri Lanka</b></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- JOURNEY -->
+  <!-- JOURNEY (chronological) -->
   <section id="journey">
     <p class="eyebrow reveal">// 02 · journey</p>
     <h2 class="section-title reveal">How I got here</h2>
     <div class="timeline">
       <div class="event reveal"><div class="card tilt">
-        <div class="when">NOW</div><h3>BSc (Hons) Data Science</h3>
-        <p>London Metropolitan University (via ESOFT Metro Campus). Big Data, Machine Learning, AI and my Final Year Project, MusicIntent.</p>
+        <div class="when">2024 – NOW</div>
+        <h3>Chartered Institute of Marketing <span class="pill">in progress</span></h3>
+        <p>CIM qualified. Levels 4 and 6 completed, now studying the Level 7 Postgraduate Diploma. The business lens I bring to data.</p>
       </div></div>
       <div class="event reveal"><div class="card tilt">
-        <div class="when">JAN 2026 – MAR 2026</div><h3>Junior Executive, Underwriting</h3>
-        <p>Procare Insurance Brokers. Managed client data and policy records in a regulated, compliance-focused environment.</p>
-      </div></div>
-      <div class="event reveal"><div class="card tilt">
-        <div class="when">2024 – 2025</div><h3>HND in Computing (Software Engineering)</h3>
+        <div class="when">2024 – 2025</div>
+        <h3>HND in Computing (Software Engineering)</h3>
         <p>Pearson BTEC Level 5, ESOFT Metro Campus. Programming, databases, data structures and systems design.</p>
       </div></div>
-      <div class="event reveal"><div class="card tilt">
-        <div class="when">2024 – NOW</div><h3>Chartered Institute of Marketing (ACIM)</h3>
-        <p>Levels 4 and 6 completed, Level 7 in progress. The business lens I bring to data.</p>
+      <div class="event now reveal"><div class="card tilt">
+        <div class="when">NOW</div>
+        <h3>BSc (Hons) Data Science Top-up <span class="pill">final year</span></h3>
+        <p>London Metropolitan University (via ESOFT Metro Campus). Big Data, Machine Learning, AI and my Final Year Project, MusicIntent.</p>
       </div></div>
     </div>
   </section>
@@ -361,12 +398,8 @@
   <section id="github">
     <p class="eyebrow reveal">// 05 · live from github</p>
     <h2 class="section-title reveal">Latest on GitHub</h2>
-    <div class="grid" id="repos">
-      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-    </div>
-    <div class="repos-footer reveal">
-      <a class="btn" href="https://github.com/rishikaevenjalin-bit?tab=repositories" target="_blank">See all repositories →</a>
-    </div>
+    <div class="grid" id="repos"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <div class="repos-footer reveal"><a class="btn" href="https://github.com/rishikaevenjalin-bit?tab=repositories" target="_blank">See all repositories →</a></div>
   </section>
 
   <!-- CERTIFICATIONS -->
@@ -377,7 +410,7 @@
       <div class="card cert tilt reveal"><div class="icon">🎓</div><h3>Harvard University</h3><p>CS50's Introduction to Programming with Python</p></div>
       <div class="card cert tilt reveal"><div class="icon">🔍</div><h3>Google</h3><p>ML Crash Course (Classification, Embeddings, Neural Networks, Fairness, LLMs) · Generative AI · Attention Mechanism · Image Generation</p></div>
       <div class="card cert tilt reveal"><div class="icon">✳️</div><h3>Anthropic</h3><p>Building with the Claude API · Model Context Protocol · Claude Code in Action</p></div>
-      <div class="card cert tilt reveal"><div class="icon">💼</div><h3>Chartered Institute of Marketing</h3><p>ACIM · Levels 4 &amp; 6 completed · Level 7 in progress</p></div>
+      <div class="card cert tilt reveal"><div class="icon">💼</div><h3>Chartered Institute of Marketing</h3><p>CIM Qualified · Levels 4 &amp; 6 completed · Level 7 in progress</p></div>
     </div>
   </section>
 
@@ -390,14 +423,45 @@
     <div class="buttons reveal">
       <a href="https://www.linkedin.com/in/rishika-evenjalin-silva-9352ab320" target="_blank" class="btn">LinkedIn</a>
       <a href="https://github.com/rishikaevenjalin-bit" target="_blank" class="btn">GitHub</a>
-      <a href="cv.pdf" class="btn" download>Download CV</a>
     </div>
   </section>
 
   <footer>Designed &amp; built by Rishika Evenjalin Silva · <span id="year"></span></footer>
 
   <script>
-    // 1. Typing effect
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Data network background (canvas)
+    const canvas = document.getElementById('network'), ctx = canvas.getContext('2d');
+    let points = [], mouse = { x: -9999, y: -9999 };
+    function resize() {
+      canvas.width = innerWidth; canvas.height = innerHeight;
+      const count = innerWidth < 760 ? 35 : 75;
+      points = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4
+      }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      points.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(167,139,250,0.8)'; ctx.fill();
+        for (let j = i + 1; j < points.length; j++) {
+          const q = points[j], d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 130) { ctx.strokeStyle = `rgba(167,139,250,${0.25 * (1 - d / 130)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        }
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < 180) { ctx.strokeStyle = `rgba(236,72,153,${0.45 * (1 - dm / 180)})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+      });
+      if (!reduceMotion) requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    addEventListener('resize', resize);
+
+    // 2. Typing effect
     const roles = ['Data Analyst', 'Machine Learning Builder', 'Generative AI Explorer', 'Data Storyteller'];
     const typed = document.getElementById('typed');
     let r = 0, c = 0, deleting = false;
@@ -410,7 +474,7 @@
     }
     type();
 
-    // 2. Scroll reveal (staggered)
+    // 3. Scroll reveal (staggered)
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -424,7 +488,7 @@
     const watch = el => io.observe(el);
     document.querySelectorAll('.reveal').forEach(watch);
 
-    // 3. Animated counters
+    // 4. Animated counters
     const counterIO = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -436,17 +500,20 @@
     });
     document.querySelectorAll('[data-target]').forEach(el => counterIO.observe(el));
 
-    // 4. Spotlight, progress bar, back-to-top
+    // 5. Spotlight, mouse for network, progress bar, back-to-top
     const spot = document.getElementById('spotlight'), bar = document.getElementById('progress'), toTop = document.getElementById('toTop');
-    window.addEventListener('mousemove', e => { spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px'; });
-    window.addEventListener('scroll', () => {
+    addEventListener('mousemove', e => {
+      spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px';
+      mouse.x = e.clientX; mouse.y = e.clientY;
+    });
+    addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       bar.style.width = (scrollY / max) * 100 + '%';
       toTop.classList.toggle('show', scrollY > 600);
     });
-    toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+    toTop.addEventListener('click', () => scrollTo({ top: 0 }));
 
-    // 5. 3D tilt
+    // 6. 3D tilt
     function addTilt(card) {
       card.addEventListener('mousemove', e => {
         const b = card.getBoundingClientRect();
@@ -457,16 +524,15 @@
     }
     document.querySelectorAll('.tilt').forEach(addTilt);
 
-    // 6. Mobile menu
+    // 7. Mobile menu
     const menuBtn = document.querySelector('.menu-btn'), links = document.querySelector('.nav-links');
     menuBtn.addEventListener('click', () => links.classList.toggle('open'));
     links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-    // 7. LIVE GitHub repos (updates automatically!)
+    // 8. LIVE GitHub repos (auto-updates)
     const USER = 'rishikaevenjalin-bit';
-    const HIDE = [USER, 'portfolio'];               // repos you don't want shown
+    const HIDE = [USER, 'portfolio'];
     const langColors = { Python: '#3572A5', 'Jupyter Notebook': '#DA5B0B', HTML: '#e34c26', JavaScript: '#f1e05a', 'C#': '#178600', CSS: '#563d7c' };
-
     function timeAgo(date) {
       const days = Math.floor((Date.now() - new Date(date)) / 86400000);
       if (days < 1) return 'today';
@@ -475,17 +541,14 @@
       return months + (months === 1 ? ' month ago' : ' months ago');
     }
     const pretty = name => name.replace(/[-_]/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
-
     fetch(`https://api.github.com/users/${USER}/repos?sort=updated&per_page=100`)
       .then(res => { if (!res.ok) throw new Error(); return res.json(); })
       .then(repos => {
         const list = repos.filter(repo => !repo.fork && !HIDE.includes(repo.name)).slice(0, 6);
-        const box = document.getElementById('repos');
-        box.innerHTML = '';
+        const box = document.getElementById('repos'); box.innerHTML = '';
         list.forEach(repo => {
           const a = document.createElement('a');
-          a.className = 'card repo tilt reveal';
-          a.href = repo.html_url; a.target = '_blank';
+          a.className = 'card repo tilt reveal'; a.href = repo.html_url; a.target = '_blank';
           a.innerHTML = `
             <h3>📁 ${pretty(repo.name)}</h3>
             <p>${repo.description || 'Fresh project. Details coming soon.'}</p>
@@ -494,16 +557,14 @@
               <span>⭐ ${repo.stargazers_count}</span>
               <span>🕒 Updated ${timeAgo(repo.pushed_at)}</span>
             </div>`;
-          box.appendChild(a);
-          addTilt(a); watch(a);
+          box.appendChild(a); addTilt(a); watch(a);
         });
       })
       .catch(() => {
-        document.getElementById('repos').innerHTML =
-          '<p style="color:var(--muted)">Couldn\'t load repos right now. <a href="https://github.com/rishikaevenjalin-bit" target="_blank" style="color:var(--accent)">Visit my GitHub →</a></p>';
+        document.getElementById('repos').innerHTML = '<p style="color:var(--muted)">Couldn\'t load repos right now. <a href="https://github.com/rishikaevenjalin-bit" target="_blank" style="color:var(--accent)">Visit my GitHub →</a></p>';
       });
 
-    // 8. Auto year in footer
+    // 9. Auto year
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
