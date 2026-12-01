@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · Lost in space | Rishika Evenjalin Silva</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { min-height: 100vh; overflow: hidden; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, #0b1630, #03040b 70%); color: #f2f4f8; font-family: 'Space Grotesk', sans-serif; }
+    #sky { position: fixed; inset: 0; }
+    .wrap { position: relative; z-index: 2; text-align: center; padding: 24px; }
+
+    /* black hole with a spinning accretion disk */
+    .hole { position: relative; width: 240px; height: 240px; margin: 0 auto 10px; }
+    .disk { position: absolute; inset: 0; border-radius: 50%; filter: blur(6px);
+      background: conic-gradient(from 0deg, #fbbf24, #f472b6, #a78bfa, #38bdf8, #ffffff, #fbbf24); animation: spin 6s linear infinite;
+      -webkit-mask: radial-gradient(circle, transparent 38%, #000 42%, #000 58%, transparent 70%); mask: radial-gradient(circle, transparent 38%, #000 42%, #000 58%, transparent 70%);
+      transform: rotateX(68deg); }
+    .core { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px; border-radius: 50%; background: #000;
+      box-shadow: 0 0 0 2px rgba(255, 220, 170, 0.8), 0 0 40px 10px rgba(251, 191, 36, 0.35), 0 0 90px 30px rgba(244, 114, 182, 0.2); }
+    @keyframes spin { to { transform: rotateX(68deg) rotate(360deg); } }
+
+    /* a little saucer getting pulled in */
+    .ufo { position: absolute; left: 50%; top: 50%; width: 46px; animation: suck 7s ease-in infinite; filter: drop-shadow(0 0 8px rgba(120, 200, 255, 0.7)); }
+    @keyframes suck { 0% { transform: translate(140px, -120px) rotate(0) scale(1); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(-23px, -10px) rotate(720deg) scale(0.05); opacity: 0; } }
+
+    h1 { font-size: clamp(4rem, 14vw, 8rem); line-height: 1; letter-spacing: -4px;
+      background: linear-gradient(100deg, #fff, #7dd3fc 40%, #38bdf8 65%, #6366f1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    h2 { font-size: clamp(1.3rem, 3.5vw, 2rem); margin: 8px 0 10px; }
+    p { color: #9097a3; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; margin-bottom: 28px; }
+    a { display: inline-block; padding: 13px 26px; border-radius: 999px; font-weight: 700; color: #03040b; text-decoration: none;
+      background: linear-gradient(100deg, #fff, #7dd3fc 40%, #38bdf8); box-shadow: 0 10px 30px -6px rgba(56, 189, 248, 0.6); transition: transform 0.25s; }
+    a:hover { transform: translateY(-3px); }
+  </style>
+</head>
+<body>
+  <canvas id="sky"></canvas>
+  <div class="wrap">
+    <div class="hole" aria-hidden="true">
+      <div class="disk"></div><div class="core"></div>
+      <svg class="ufo" viewBox="0 0 60 30"><path d="M20,13 A10,9 0 0 1 40,13 Z" fill="#cfe6ff" opacity="0.8"/><ellipse cx="30" cy="16" rx="26" ry="6" fill="#c3cbd8"/><ellipse cx="30" cy="20" rx="9" ry="2" fill="#2a3242"/></svg>
+    </div>
+    <h1>404</h1>
+    <h2>Lost in space 🛸</h2>
+    <p>This page drifted into a black hole. Even the data couldn't escape.</p>
+    <a href="/">← Back to Earth</a>
+  </div>
+  <script>
+    const c = document.getElementById('sky'), x = c.getContext('2d'); let st = [];
+    function size() { c.width = innerWidth; c.height = innerHeight; st = Array.from({ length: innerWidth * innerHeight / 2500 }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: Math.random() * 1.3 + 0.2, p: Math.random() * 6 })); }
+    function draw(t) { x.clearRect(0, 0, c.width, c.height); st.forEach(s => { x.globalAlpha = 0.4 + 0.6 * Math.abs(Math.sin(t / 900 + s.p)); x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill(); }); requestAnimationFrame(draw); }
+    size(); addEventListener('resize', size); requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
