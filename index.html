@@ -49,12 +49,19 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* ========== 3. SPOTLIGHT, PROGRESS, BACK-TO-TOP ========== */
+    /* ========== 3. SPOTLIGHT, CURSOR RING, PROGRESS, BACK-TO-TOP ========== */
     #spotlight {
       position: fixed; width: 500px; height: 500px; border-radius: 50%; z-index: 1; pointer-events: none;
       background: radial-gradient(circle, rgba(167, 139, 250, 0.15), transparent 60%);
       transform: translate(-50%, -50%); left: -500px; top: -500px; transition: left 0.15s ease-out, top 0.15s ease-out;
     }
+    #cursor {
+      position: fixed; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%; z-index: 200; pointer-events: none;
+      border: 1.5px solid var(--accent); box-shadow: 0 0 18px rgba(167, 139, 250, 0.6);
+      transform: translate(-100px, -100px); transition: width 0.25s, height 0.25s, background 0.25s, border-color 0.25s, margin 0.25s;
+      margin: -17px 0 0 -17px;
+    }
+    #cursor.hover { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(167, 139, 250, 0.12); border-color: var(--accent2); }
     #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: var(--gradient); box-shadow: 0 0 12px var(--accent); }
     #toTop {
       position: fixed; bottom: 26px; right: 26px; z-index: 60; width: 48px; height: 48px; border-radius: 50%;
@@ -95,7 +102,7 @@
     .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(167, 139, 250, 0.35); }
     .btn.primary:hover { background-position: right center; }
 
-    /* ---- Hero data dashboard graphic ---- */
+    /* Hero dashboard graphic */
     .hero-visual { position: relative; animation: hover 6s ease-in-out infinite; }
     @keyframes hover { 50% { transform: translateY(-14px); } }
     .dash {
@@ -119,12 +126,7 @@
     .metric-box b { font-size: 1.25rem; font-weight: 800; }
     .chart-label { font-family: 'Fira Code', monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 8px; }
     .bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; margin-bottom: 18px; }
-    .bar {
-      flex: 1; border-radius: 6px 6px 2px 2px; height: var(--h);
-      background: linear-gradient(to top, var(--accent), var(--accent2));
-      box-shadow: 0 0 14px rgba(167, 139, 250, 0.4);
-      animation: grow 2.6s ease-in-out infinite alternate;
-    }
+    .bar { flex: 1; border-radius: 6px 6px 2px 2px; height: var(--h); background: linear-gradient(to top, var(--accent), var(--accent2)); box-shadow: 0 0 14px rgba(167, 139, 250, 0.4); animation: grow 2.6s ease-in-out infinite alternate; }
     .bar:nth-child(2) { animation-delay: 0.2s; } .bar:nth-child(3) { animation-delay: 0.4s; } .bar:nth-child(4) { animation-delay: 0.6s; }
     .bar:nth-child(5) { animation-delay: 0.8s; } .bar:nth-child(6) { animation-delay: 1s; } .bar:nth-child(7) { animation-delay: 1.2s; }
     @keyframes grow { from { height: 18%; } to { height: var(--h); } }
@@ -136,20 +138,12 @@
     .code-line { font-family: 'Fira Code', monospace; font-size: 0.8rem; padding: 10px 12px; border-radius: 10px; background: rgba(0, 0, 0, 0.35); color: var(--muted); }
     .code-line .k { color: var(--accent2); } .code-line .f { color: var(--accent3); } .code-line .o { color: #4ade80; }
     .code-line .c { color: var(--accent); animation: blink 1s step-end infinite; }
-
-    /* Floating chips */
-    .chip {
-      position: absolute; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-      background: rgba(22, 19, 31, 0.85); border: 1px solid var(--glass-border); backdrop-filter: blur(10px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); animation: bob 5s ease-in-out infinite; white-space: nowrap;
-    }
+    .chip { position: absolute; padding: 8px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; background: rgba(22, 19, 31, 0.85); border: 1px solid var(--glass-border); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); animation: bob 5s ease-in-out infinite; white-space: nowrap; }
     .chip.c1 { top: -18px; left: -24px; }
     .chip.c2 { top: 30%; right: -34px; animation-delay: -1.2s; }
     .chip.c3 { bottom: 18%; left: -40px; animation-delay: -2.4s; }
     .chip.c4 { bottom: -18px; right: 20px; animation-delay: -3.6s; }
     @keyframes bob { 50% { transform: translateY(-10px); } }
-
-    /* Retro grid floor */
     .grid-floor {
       position: absolute; bottom: 0; left: 50%; width: 100vw; height: 320px; z-index: -1; pointer-events: none;
       transform: translateX(-50%) perspective(500px) rotateX(62deg); transform-origin: bottom;
@@ -184,7 +178,7 @@
     .contact .section-title::after { left: 50%; transform: translateX(-50%); }
 
     /* ========== 9. GLASS CARDS ========== */
-    .card { position: relative; border-radius: 20px; padding: 30px; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(12px); transition: transform 0.2s ease-out, box-shadow 0.3s; transform-style: preserve-3d; }
+    .card { position: relative; border-radius: 20px; padding: 30px; background: var(--glass); border: 1px solid var(--glass-border); backdrop-filter: blur(12px); transition: transform 0.2s ease-out, box-shadow 0.3s, opacity 0.4s; transform-style: preserve-3d; }
     .card::before {
       content: ''; position: absolute; inset: -1px; border-radius: 20px; padding: 1px; background: var(--gradient); opacity: 0; transition: opacity 0.3s;
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
@@ -206,7 +200,7 @@
     .facts li:last-child { border: none; }
     .facts b { color: var(--text); }
 
-    /* ========== 10. JOURNEY TIMELINE ========== */
+    /* ========== 10. JOURNEY ========== */
     .timeline { position: relative; margin-left: 12px; padding-left: 40px; }
     .timeline::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--gradient); box-shadow: 0 0 14px rgba(167, 139, 250, 0.6); }
     .event { position: relative; margin-bottom: 26px; }
@@ -217,15 +211,36 @@
     .event p { color: var(--muted); font-size: 0.95rem; }
     .pill { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; font-size: 0.72rem; font-family: 'Fira Code', monospace; color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.4); background: rgba(74, 222, 128, 0.08); vertical-align: middle; }
 
-    /* Projects */
+    /* ========== 11. PROJECTS ========== */
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .filter {
+      padding: 9px 18px; border-radius: 999px; font: 600 0.88rem 'Inter', sans-serif; color: var(--muted); cursor: pointer;
+      background: var(--glass); border: 1px solid var(--glass-border); transition: all 0.25s;
+    }
+    .filter:hover { color: var(--text); border-color: var(--accent); }
+    .filter.active { color: #fff; background: var(--gradient); border-color: transparent; box-shadow: 0 6px 20px rgba(167, 139, 250, 0.35); }
     .project { display: flex; flex-direction: column; }
     .project p { color: var(--muted); font-size: 0.95rem; flex-grow: 1; margin-bottom: 18px; }
-    .project .link { margin-top: 18px; font-weight: 600; font-size: 0.9rem; display: inline-flex; gap: 6px; }
-    .project .link span { transition: transform 0.3s; }
-    .project:hover .link span { transform: translateX(6px); }
+    .project.hide { display: none; }
+    .project.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(167, 139, 250, 0.1), rgba(236, 72, 153, 0.06)); }
+    .project.featured .feat-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 34px; align-items: center; }
+    .project.featured h3 { font-size: 1.6rem; }
+    .project.featured p { font-size: 1.02rem; }
+    .ribbon { display: inline-block; width: fit-content; margin-bottom: 14px; padding: 5px 14px; border-radius: 999px; font: 600 0.75rem 'Fira Code', monospace; color: #fff; background: var(--gradient); box-shadow: 0 0 20px rgba(236, 72, 153, 0.45); }
+    .feat-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feat-stat { padding: 16px; border-radius: 14px; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--glass-border); }
+    .feat-stat b { display: block; font-size: 1.6rem; font-weight: 900; }
+    .feat-stat small { color: var(--muted); font-size: 0.8rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .mini-btn { padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.05); transition: all 0.25s; }
+    .mini-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .mini-btn.live { background: var(--gradient); border-color: transparent; color: #fff; }
+    .mini-btn.live:hover { box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4); }
     .metric { font-weight: 800; background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } }
+    .project.pop { animation: popIn 0.45s ease both; }
 
-    /* ========== 11. LIVE GITHUB ========== */
+    /* ========== 12. LIVE GITHUB ========== */
     .repo { display: flex; flex-direction: column; padding: 24px; }
     .repo h3 { font-family: 'Fira Code', monospace; font-size: 1rem; margin-bottom: 8px; word-break: break-word; }
     .repo p { color: var(--muted); font-size: 0.9rem; flex-grow: 1; margin-bottom: 16px; }
@@ -234,7 +249,6 @@
     .skeleton { height: 150px; border-radius: 20px; background: linear-gradient(90deg, var(--glass) 25%, rgba(255,255,255,0.08) 50%, var(--glass) 75%); background-size: 200% 100%; animation: loading 1.4s infinite; }
     @keyframes loading { to { background-position: -200% 0; } }
     .repos-footer { text-align: center; margin-top: 36px; }
-
     .cert p { color: var(--muted); font-size: 0.93rem; }
 
     /* Contact */
@@ -245,14 +259,15 @@
     .big-email { display: inline-block; margin-top: 30px; font-size: clamp(1.2rem, 4vw, 2rem); font-weight: 800; }
     footer { position: relative; z-index: 2; text-align: center; padding: 34px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--glass-border); }
 
-    /* ========== 12. REVEAL ========== */
+    /* ========== 13. REVEAL ========== */
     .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ========== 13. RESPONSIVE ========== */
+    /* ========== 14. RESPONSIVE ========== */
     @media (max-width: 1000px) {
       .hero-top { grid-template-columns: 1fr; }
       .hero-visual { display: none; }
+      .project.featured .feat-inner { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       .menu-btn { display: block; }
@@ -262,8 +277,9 @@
       .about-grid { grid-template-columns: 1fr; }
       #spotlight { display: none; }
     }
+    @media (hover: none), (pointer: coarse) { #cursor { display: none; } }
 
-    /* ========== 14. REDUCED MOTION ========== */
+    /* ========== 15. REDUCED MOTION ========== */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .reveal { opacity: 1; transform: none; }
@@ -277,6 +293,7 @@
   <canvas id="network"></canvas>
   <div class="grain"></div>
   <div id="spotlight"></div>
+  <div id="cursor"></div>
   <div id="progress"></div>
   <button id="toTop" aria-label="Back to top">↑</button>
 
@@ -299,9 +316,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="grid-floor"></div>
-
     <div class="hero-top">
-      <!-- Left: intro -->
       <div>
         <div class="badge"><span class="dot"></span> Final-year BSc Data Science · CIM Qualified</div>
         <h1>Hi, I'm <span class="gradient-text">Rishika</span>.<br/>I turn data into decisions.</h1>
@@ -313,31 +328,19 @@
         </div>
       </div>
 
-      <!-- Right: data dashboard graphic -->
       <div class="hero-visual" aria-hidden="true">
         <div class="dash">
-          <div class="dash-head">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <span class="file">model_insights.ipynb</span>
-          </div>
-
+          <div class="dash-head"><div class="dots"><i></i><i></i><i></i></div><span class="file">model_insights.ipynb</span></div>
           <div class="metrics">
             <div class="metric-box"><small>ROC-AUC</small><b class="gradient-text">0.94</b></div>
             <div class="metric-box"><small>Accuracy</small><b>86.9%</b></div>
             <div class="metric-box"><small>Models</small><b>5</b></div>
           </div>
-
           <div class="chart-label">// feature importance</div>
           <div class="bars">
-            <div class="bar" style="--h: 85%"></div>
-            <div class="bar" style="--h: 62%"></div>
-            <div class="bar" style="--h: 95%"></div>
-            <div class="bar" style="--h: 48%"></div>
-            <div class="bar" style="--h: 74%"></div>
-            <div class="bar" style="--h: 56%"></div>
-            <div class="bar" style="--h: 88%"></div>
+            <div class="bar" style="--h: 85%"></div><div class="bar" style="--h: 62%"></div><div class="bar" style="--h: 95%"></div>
+            <div class="bar" style="--h: 48%"></div><div class="bar" style="--h: 74%"></div><div class="bar" style="--h: 56%"></div><div class="bar" style="--h: 88%"></div>
           </div>
-
           <div class="chart-label">// model performance</div>
           <svg class="line-chart" viewBox="0 0 300 80" preserveAspectRatio="none">
             <defs>
@@ -348,10 +351,8 @@
             <path class="line" d="M0,65 C30,58 50,70 80,52 S130,30 160,38 S220,16 250,22 S290,8 300,10"/>
             <circle cx="300" cy="10" r="4"/>
           </svg>
-
           <div class="code-line"><span class="k">&gt;&gt;&gt;</span> model.<span class="f">predict</span>(X_test) <span class="o">✓ 0.94</span><span class="c">▍</span></div>
         </div>
-
         <span class="chip c1">🐍 Python</span>
         <span class="chip c2">📊 SQL</span>
         <span class="chip c3">🧠 Machine Learning</span>
@@ -363,7 +364,7 @@
       <div class="stat"><div class="num gradient-text" data-target="6">0</div><div class="label">Data &amp; AI projects</div></div>
       <div class="stat"><div class="num gradient-text" data-target="13">0</div><div class="label">Tech certifications</div></div>
       <div class="stat"><div class="num gradient-text" data-target="94" data-suffix="%">0</div><div class="label">ROC-AUC on my ML model</div></div>
-      <div class="stat"><div class="num gradient-text" data-target="3">0</div><div class="label">Fields: tech, data &amp; business</div></div>
+      <div class="stat"><div class="num gradient-text" data-target="2">0</div><div class="label">Live deployed apps</div></div>
     </div>
   </section>
 
@@ -396,7 +397,7 @@
     </div>
   </section>
 
-  <!-- JOURNEY (newest first) -->
+  <!-- JOURNEY -->
   <section id="journey">
     <p class="eyebrow reveal">// 02 · journey</p>
     <h2 class="section-title reveal">How I got here</h2>
@@ -419,7 +420,7 @@
       <div class="event reveal"><div class="card tilt">
         <div class="when">2010 – 2024</div>
         <h3>G.C.E. Advanced Level: ICT, Accounting &amp; Economics</h3>
-        <p>St. Lawrence's Convent, Colombo 06.</p>
+        <p>St. Lawrence's Convent, Colombo 06. Head of the School Art Society, Prefect Board member and Toastmasters Club member.</p>
       </div></div>
     </div>
   </section>
@@ -431,54 +432,97 @@
     <div class="grid">
       <div class="card tilt reveal"><div class="icon">📊</div><h3>Data Analysis</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Excel</span><span class="tag">EDA</span></div></div>
       <div class="card tilt reveal"><div class="icon">📈</div><h3>Visualisation &amp; BI</h3><div class="tags"><span class="tag">Tableau</span><span class="tag">Power BI</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Streamlit</span></div></div>
-      <div class="card tilt reveal"><div class="icon">🧠</div><h3>Machine Learning</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">SMOTE</span><span class="tag">Neural Nets</span><span class="tag">Recommenders</span></div></div>
-      <div class="card tilt reveal"><div class="icon">🤖</div><h3>Generative AI</h3><div class="tags"><span class="tag">LLMs</span><span class="tag">Claude API</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">MCP</span><span class="tag">Prompting</span></div></div>
-      <div class="card tilt reveal"><div class="icon">🗄️</div><h3>Databases &amp; Cloud</h3><div class="tags"><span class="tag">BigQuery</span><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">Oracle</span><span class="tag">SQL Server</span></div></div>
-      <div class="card tilt reveal"><div class="icon">⚙️</div><h3>Tools &amp; Workflow</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">Colab</span><span class="tag">VS Code</span><span class="tag">pytest</span></div></div>
+      <div class="card tilt reveal"><div class="icon">🧠</div><h3>Machine Learning</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">SMOTE</span><span class="tag">ALS</span><span class="tag">Recommenders</span></div></div>
+      <div class="card tilt reveal"><div class="icon">🤖</div><h3>Generative AI</h3><div class="tags"><span class="tag">LLMs</span><span class="tag">Claude API</span><span class="tag">Gemini</span><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">MCP</span></div></div>
+      <div class="card tilt reveal"><div class="icon">🗄️</div><h3>Databases &amp; Cloud</h3><div class="tags"><span class="tag">BigQuery</span><span class="tag">DuckDB</span><span class="tag">ChromaDB</span><span class="tag">Postgres</span><span class="tag">MySQL</span><span class="tag">SQLite</span></div></div>
+      <div class="card tilt reveal"><div class="icon">⚙️</div><h3>Tools &amp; Workflow</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter</span><span class="tag">Colab</span><span class="tag">VS Code</span><span class="tag">Vercel</span></div></div>
     </div>
   </section>
 
-  <!-- FEATURED PROJECTS -->
+  <!-- PROJECTS -->
   <section id="projects">
     <p class="eyebrow reveal">// 04 · featured projects</p>
     <h2 class="section-title reveal">Things I've built</h2>
-    <div class="grid">
-      <a class="card project tilt reveal" href="https://github.com/rishikaevenjalin-bit/heart-disease-prediction-ml" target="_blank">
+
+    <div class="filters reveal">
+      <button class="filter active" data-filter="all">All</button>
+      <button class="filter" data-filter="ml">Machine Learning</button>
+      <button class="filter" data-filter="genai">Generative AI</button>
+      <button class="filter" data-filter="sql">SQL &amp; BI</button>
+      <button class="filter" data-filter="data">Data Cleaning</button>
+    </div>
+
+    <div class="grid" id="projectGrid">
+
+      <!-- FEATURED: MusicIntent -->
+      <div class="card project featured tilt reveal" data-cat="ml genai">
+        <div class="feat-inner">
+          <div>
+            <span class="ribbon">★ FINAL YEAR PROJECT</span>
+            <h3>🎵 MusicIntent: Mode-Aware Recommender</h3>
+            <p>Most recommenders ask "what do you like?" MusicIntent also asks <b>"what do you need right now?"</b> A hybrid ALS + content-based recommender that re-ranks <b>86,620 tracks</b> for <b>Focus</b>, <b>Energy</b> or <b>Inspiration</b>, with acclaim scoring and Gemini-written explanations.</p>
+            <div class="tags"><span class="tag">ALS</span><span class="tag">Content-based</span><span class="tag">Gemini</span><span class="tag">Supabase</span><span class="tag">Streamlit</span></div>
+            <div class="actions">
+              <a class="mini-btn live" href="https://musicintent.streamlit.app/" target="_blank">▶ Live App</a>
+              <a class="mini-btn" href="https://github.com/rishikaevenjalin-bit/mode-aware-recommender" target="_blank">Code →</a>
+            </div>
+          </div>
+          <div class="feat-stats">
+            <div class="feat-stat"><b class="gradient-text">+0.25</b><small>Focus mood-match lift</small></div>
+            <div class="feat-stat"><b class="gradient-text">86.6K</b><small>Tracks in catalogue</small></div>
+            <div class="feat-stat"><b class="gradient-text">3</b><small>Listening modes</small></div>
+            <div class="feat-stat"><b class="gradient-text">60</b><small>Users evaluated</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card project tilt reveal" data-cat="ml">
         <div class="icon">🫀</div><h3>Heart Disease Prediction</h3>
-        <p>End-to-end ML pipeline comparing 5 models with tuning and SMOTE. Hit <span class="metric">86.89% accuracy</span> and <span class="metric">94% ROC-AUC</span>, with SHAP explainability and a live Streamlit app.</p>
-        <div class="tags"><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">Streamlit</span></div>
-        <div class="link">View project <span>→</span></div>
-      </a>
-      <a class="card project tilt reveal" href="https://github.com/rishikaevenjalin-bit/ceylon2us" target="_blank">
-        <div class="icon">🤖</div><h3>AI Search Assistant (RAG)</h3>
-        <p>A retrieval-augmented generation chatbot that answers questions from a curated knowledge base, built with LLM APIs.</p>
-        <div class="tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Python</span></div>
-        <div class="link">View project <span>→</span></div>
-      </a>
-      <a class="card project tilt reveal" href="https://github.com/rishikaevenjalin-bit/mode-aware-recommender" target="_blank">
-        <div class="icon">🎵</div><h3>MusicIntent Recommender</h3>
-        <p>A mode-aware music recommender that adapts to listener intent (Focus, Energy, Inspiration). My Final Year Project.</p>
-        <div class="tags"><span class="tag">Recommenders</span><span class="tag">Streamlit</span></div>
-        <div class="link">View project <span>→</span></div>
-      </a>
-      <a class="card project tilt reveal" href="https://github.com/rishikaevenjalin-bit/saas-cohort-retention-analysis" target="_blank">
-        <div class="icon">📈</div><h3>SaaS Cohort &amp; Retention</h3>
-        <p>Cohort, retention and churn analysis on subscription data, with Tableau visuals that tell the story to stakeholders.</p>
-        <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Tableau</span></div>
-        <div class="link">View project <span>→</span></div>
-      </a>
-      <a class="card project tilt reveal" href="https://github.com/rishikaevenjalin-bit/olist-ecommerce-sql-analysis" target="_blank">
-        <div class="icon">🛒</div><h3>E-commerce SQL Analysis</h3>
-        <p>Business analysis of Brazilian e-commerce data in Google BigQuery, covering revenue, customers and delivery performance.</p>
-        <div class="tags"><span class="tag">SQL</span><span class="tag">BigQuery</span></div>
-        <div class="link">View project <span>→</span></div>
-      </a>
-      <a class="card project tilt reveal" href="https://github.com/rishikaevenjalin-bit/airbnb-nyc-data-cleaning" target="_blank">
+        <p>End-to-end ML pipeline comparing 5 model families with tuning and SMOTE. Hit <span class="metric">86.89% accuracy</span> and <span class="metric">94% ROC-AUC</span>, with SHAP explainability.</p>
+        <div class="tags"><span class="tag">XGBoost</span><span class="tag">SHAP</span><span class="tag">SMOTE</span><span class="tag">Streamlit</span></div>
+        <div class="actions">
+          <a class="mini-btn live" href="https://rishika-heart-predictor.streamlit.app/" target="_blank">▶ Live App</a>
+          <a class="mini-btn" href="https://github.com/rishikaevenjalin-bit/heart-disease-prediction-ml" target="_blank">Code →</a>
+        </div>
+      </div>
+
+      <div class="card project tilt reveal" data-cat="genai">
+        <div class="icon">🤖</div><h3>Ceylon2US: AI Search Assistant</h3>
+        <p>A RAG chatbot that answers from official US government sources only, citing every answer, and says "I don't know" below a similarity threshold instead of guessing.</p>
+        <div class="tags"><span class="tag">RAG</span><span class="tag">ChromaDB</span><span class="tag">Groq LLM</span><span class="tag">Embeddings</span></div>
+        <div class="actions">
+          <a class="mini-btn" href="https://github.com/rishikaevenjalin-bit/ceylon2us" target="_blank">Code →</a>
+        </div>
+      </div>
+
+      <div class="card project tilt reveal" data-cat="sql">
+        <div class="icon">📉</div><h3>SaaS Cohort &amp; Retention</h3>
+        <p>Cohort retention and churn analysis of 500 accounts in DuckDB SQL. Found that most churn happens in year one: retention falls from <span class="metric">82% to ~41%</span> by month 12.</p>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Python</span><span class="tag">Tableau</span></div>
+        <div class="actions">
+          <a class="mini-btn live" href="https://public.tableau.com/app/profile/rishika.evenjalin/viz/SaaSCohortRetentionDashboard/SaaSCohortRetentionDashboard" target="_blank">📊 Dashboard</a>
+          <a class="mini-btn" href="https://github.com/rishikaevenjalin-bit/saas-cohort-retention-analysis" target="_blank">Code →</a>
+        </div>
+      </div>
+
+      <div class="card project tilt reveal" data-cat="sql">
+        <div class="icon">🛒</div><h3>Olist E-commerce SQL Analysis</h3>
+        <p>SQL analysis of ~100K Brazilian marketplace orders in BigQuery. Late deliveries scored <span class="metric">1.7 stars lower</span>, and the analysis pinpoints where to fix logistics first.</p>
+        <div class="tags"><span class="tag">SQL</span><span class="tag">BigQuery</span><span class="tag">Window functions</span></div>
+        <div class="actions">
+          <a class="mini-btn" href="https://github.com/rishikaevenjalin-bit/olist-ecommerce-sql-analysis" target="_blank">Code →</a>
+        </div>
+      </div>
+
+      <div class="card project tilt reveal" data-cat="data">
         <div class="icon">🏠</div><h3>Airbnb NYC Data Cleaning</h3>
-        <p>Turned a messy real-world Airbnb dataset into a clean, analysis-ready one.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span></div>
-        <div class="link">View project <span>→</span></div>
-      </a>
+        <p>Diagnosed and fixed real data quality issues across 48,895 listings, documented every decision, and validated the results in a second tool.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Data quality</span></div>
+        <div class="actions">
+          <a class="mini-btn" href="https://github.com/rishikaevenjalin-bit/airbnb-nyc-data-cleaning" target="_blank">Code →</a>
+        </div>
+      </div>
+
     </div>
   </section>
 
@@ -585,9 +629,23 @@
     });
     document.querySelectorAll('[data-target]').forEach(el => counterIO.observe(el));
 
-    // 5. Spotlight, network mouse, progress bar, back-to-top
-    const spot = document.getElementById('spotlight'), bar = document.getElementById('progress'), toTop = document.getElementById('toTop');
-    addEventListener('mousemove', e => { spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px'; mouse.x = e.clientX; mouse.y = e.clientY; });
+    // 5. Spotlight, cursor ring, progress bar, back-to-top
+    const spot = document.getElementById('spotlight'), ring = document.getElementById('cursor');
+    const bar = document.getElementById('progress'), toTop = document.getElementById('toTop');
+    let ringX = -100, ringY = -100, targetX = -100, targetY = -100;
+    addEventListener('mousemove', e => {
+      spot.style.left = e.clientX + 'px'; spot.style.top = e.clientY + 'px';
+      mouse.x = e.clientX; mouse.y = e.clientY;
+      targetX = e.clientX; targetY = e.clientY;
+    });
+    function moveRing() {
+      ringX += (targetX - ringX) * 0.18; ringY += (targetY - ringY) * 0.18;   // smooth trailing (lerp)
+      ring.style.transform = `translate(${ringX}px, ${ringY}px)`;
+      requestAnimationFrame(moveRing);
+    }
+    if (!reduceMotion) moveRing();
+    document.addEventListener('mouseover', e => { if (e.target.closest('a, button')) ring.classList.add('hover'); });
+    document.addEventListener('mouseout', e => { if (e.target.closest('a, button')) ring.classList.remove('hover'); });
     addEventListener('scroll', () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       bar.style.width = (scrollY / max) * 100 + '%';
@@ -600,18 +658,34 @@
       card.addEventListener('mousemove', e => {
         const b = card.getBoundingClientRect();
         const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-        card.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
+        const strength = card.classList.contains('featured') ? 4 : 10;
+        card.style.transform = `perspective(900px) rotateY(${x * strength}deg) rotateX(${-y * strength}deg) translateY(-6px)`;
       });
       card.addEventListener('mouseleave', () => card.style.transform = '');
     }
     document.querySelectorAll('.tilt').forEach(addTilt);
 
-    // 7. Mobile menu
+    // 7. Project filter tabs
+    const filters = document.querySelectorAll('.filter');
+    const projects = document.querySelectorAll('#projectGrid .project');
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      filters.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      projects.forEach(p => {
+        const show = f === 'all' || p.dataset.cat.split(' ').includes(f);
+        p.classList.toggle('hide', !show);
+        p.classList.remove('pop');
+        if (show) { void p.offsetWidth; p.classList.add('pop'); }   // restart the pop-in animation
+      });
+    }));
+
+    // 8. Mobile menu
     const menuBtn = document.querySelector('.menu-btn'), links = document.querySelector('.nav-links');
     menuBtn.addEventListener('click', () => links.classList.toggle('open'));
     links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 
-    // 8. LIVE GitHub repos
+    // 9. LIVE GitHub repos
     const USER = 'rishikaevenjalin-bit';
     const HIDE = [USER, 'portfolio'];
     const langColors = { Python: '#3572A5', 'Jupyter Notebook': '#DA5B0B', HTML: '#e34c26', JavaScript: '#f1e05a', 'C#': '#178600', CSS: '#563d7c' };
@@ -646,7 +720,7 @@
         document.getElementById('repos').innerHTML = '<p style="color:var(--muted)">Couldn\'t load repos right now. <a href="https://github.com/rishikaevenjalin-bit" target="_blank" style="color:var(--accent)">Visit my GitHub →</a></p>';
       });
 
-    // 9. Auto year
+    // 10. Auto year
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
